@@ -36,6 +36,12 @@
       location.replace(location.pathname.replace(/manage\/?(index\.html)?$/, '') + (fy ? '?fy=' + fy : ''));
       return;
     }
+    /* กดปุ่ม "จัดการแผน" (go=1) โดยไม่มีบัตรติดมา → ล้างบัตรเก่า ให้ถามรหัสใหม่ทุกครั้ง
+       แล้วเอา go ออกจากแถบที่อยู่ เพื่อให้การรีเฟรชหน้านี้ใช้บัตรที่เพิ่งใส่ได้ไม่ต้องถามซ้ำ */
+    if (/(^|&)go=1/.test(q) && !/(^|&)tk=/.test(q)){
+      saved = ''; try{ localStorage.removeItem(KEY); }catch(e){}
+      try{ history.replaceState(null, '', location.pathname + (q.replace(/(^|&)go=1/, '').replace(/^&/, '') ? '?' + q.replace(/(^|&)go=1/, '').replace(/^&/, '') : '')); }catch(e){}
+    }
     if (saved && !/(^|&)tk=/.test(q)) q += (q ? '&' : '') + 'tk=' + encodeURIComponent(saved);
     window.addEventListener('message', function(e){
       var h = ''; try{ h = new URL(e.origin).hostname; }catch(x){}
