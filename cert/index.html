@@ -1,1 +1,34 @@
-
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>แบบฟอร์มแจ้งที่อยู่จัดส่งวุฒิบัตร</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<!--
+  หน้าครอบของหน้าผู้เข้าอบรม (ลิงก์ที่ระบบสร้างให้ = https://cltinsti2020-beep.github.io/cert/?b=รหัสรุ่น)
+  วิธีติดตั้ง: ในที่เก็บ GitHub Pages สร้างโฟลเดอร์ชื่อ cert แล้ววางไฟล์นี้ในชื่อ index.html
+  EXEC ด้านล่างต้องเป็นลิงก์ /exec ตัวเดียวกับหน้าครอบ /exam/
+-->
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#f1f4f2;overflow:hidden}
+  iframe{display:block;width:100%;height:100%;border:0}
+  .fb{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:system-ui,"Sarabun",sans-serif;color:#44586d;font-size:15px;z-index:-1}
+</style>
+</head>
+<body>
+<div class="fb">กำลังเปิดแบบฟอร์ม…</div>
+<iframe id="f" title="แบบฟอร์มแจ้งที่อยู่จัดส่งวุฒิบัตร" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyMRjbETvmFqVfMxySoXh-V1zCdG8J3E6qgGTZujiV_WA6w2XuXE3Im6aW1xeVFq0vIXg/exec';
+  var b = '';
+  try { b = (new URLSearchParams(location.search).get('b') || ''); } catch (e) {}
+  /* ส่งต่อเฉพาะรหัสรุ่น (ตัวพิมพ์เล็กและตัวเลข) */
+  b = b.toLowerCase().replace(/[^a-z0-9]/g, '');
+  document.getElementById('f').src = EXEC + '?page=cert&b=' + encodeURIComponent(b);
+</script>
+</body>
+</html>
